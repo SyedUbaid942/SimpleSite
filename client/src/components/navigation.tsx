@@ -44,6 +44,7 @@ export default function Navigation() {
   const navItems = [
     { id: "home", label: "Home" },
     { id: "about", label: "About" },
+    { id: "booking", label: "Book Now" },
     { id: "contact", label: "Contact" },
   ];
 

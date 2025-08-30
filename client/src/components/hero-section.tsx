@@ -37,19 +37,19 @@ export default function HeroSection() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
-                onClick={() => scrollToSection("about")}
+                onClick={() => scrollToSection("booking")}
                 className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-medium hover:bg-primary/90 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-                data-testid="button-learn-more"
+                data-testid="button-book-service"
               >
-                Learn More
+                Book a Service
               </Button>
               <Button
                 variant="outline"
-                onClick={() => scrollToSection("contact")}
+                onClick={() => scrollToSection("about")}
                 className="border border-border text-foreground px-8 py-3 rounded-lg font-medium hover:bg-muted transition-all duration-200"
-                data-testid="button-contact"
+                data-testid="button-learn-more"
               >
-                Get in Touch
+                Learn More
               </Button>
             </div>
           </div>

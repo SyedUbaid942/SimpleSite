@@ -15,8 +15,8 @@ export default function Footer() {
   const quickLinks = [
     { label: "Home", id: "home" },
     { label: "About", id: "about" },
+    { label: "Book Now", id: "booking" },
     { label: "Contact", id: "contact" },
-    { label: "Services", href: "#" },
   ];
 
   const legalLinks = [
@@ -63,23 +63,13 @@ export default function Footer() {
             <ul className="space-y-2">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  {link.id ? (
-                    <button
-                      onClick={() => scrollToSection(link.id)}
-                      className="text-background/80 hover:text-background transition-colors duration-200 text-left"
-                      data-testid={`footer-link-${link.id}`}
-                    >
-                      {link.label}
-                    </button>
-                  ) : (
-                    <a
-                      href={link.href}
-                      className="text-background/80 hover:text-background transition-colors duration-200"
-                      data-testid={`footer-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                    >
-                      {link.label}
-                    </a>
-                  )}
+                  <button
+                    onClick={() => scrollToSection(link.id)}
+                    className="text-background/80 hover:text-background transition-colors duration-200 text-left"
+                    data-testid={`footer-link-${link.id}`}
+                  >
+                    {link.label}
+                  </button>
                 </li>
               ))}
             </ul>
