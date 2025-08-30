@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Menu, X } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const isMobile = useIsMobile();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,7 +16,7 @@ export default function Navigation() {
       let current = "";
 
       sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 100;
+        const sectionTop = (section as HTMLElement).offsetTop - 100;
         if (window.pageYOffset >= sectionTop) {
           current = section.getAttribute("id") || "";
         }
@@ -29,7 +32,7 @@ export default function Navigation() {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      const offsetTop = element.offsetTop - 80;
+      const offsetTop = (element as HTMLElement).offsetTop - 80;
       window.scrollTo({
         top: offsetTop,
         behavior: "smooth",
@@ -57,26 +60,46 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-                    activeSection === item.id
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-primary"
-                  }`}
-                  data-testid={`nav-${item.id}`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <div className="ml-10 flex items-center space-x-8">
+              <div className="flex items-baseline space-x-8">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                      activeSection === item.id
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-primary"
+                    }`}
+                    data-testid={`nav-${item.id}`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                className="w-9 h-9 text-muted-foreground hover:text-foreground"
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+              </Button>
             </div>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
+          {/* Mobile menu button and theme toggle */}
+          <div className="md:hidden flex items-center space-x-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              className="w-9 h-9 text-muted-foreground hover:text-foreground"
+              data-testid="mobile-theme-toggle"
+            >
+              {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+            </Button>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="text-muted-foreground hover:text-foreground p-2 rounded-md transition-colors duration-200"
