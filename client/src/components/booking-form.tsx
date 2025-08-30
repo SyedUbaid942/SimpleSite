@@ -222,10 +222,7 @@ export default function BookingForm({ onBookingCreated }: BookingFormProps) {
               <SelectContent>
                 {services.map((service) => (
                   <SelectItem key={service.id} value={service.id}>
-                    <div className="flex justify-between items-center w-full">
-                      <span>{service.name}</span>
-                      <span className="text-muted-foreground ml-4">${service.price}</span>
-                    </div>
+                    {service.name} - ${service.price}
                   </SelectItem>
                 ))}
               </SelectContent>
